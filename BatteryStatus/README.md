@@ -7,7 +7,7 @@ Version: 0.0.4
 Represent a status for a physical battery.
 ### Specification
 
-Link to the [interactive specification](https://swagger.lab.fiware.org/?url=https://smart-data-models.github.io/dataModel.Battery/BatteryStatus/swagger.yaml)
+Link to the [interactive specification](https://smart-data-models.github.io/data-models/swagger-viewer/?url=https://smart-data-models.github.io/dataModel.Battery/BatteryStatus/swagger.yaml)
 
 Link to the [specification](https://github.com/smart-data-models/dataModel.Battery/blob/master/BatteryStatus/doc/spec.md)
 

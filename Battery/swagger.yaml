@@ -1,52 +1,117 @@
 ---
 # Copyleft (c) 2022 Contributors to Smart Data Models initiative
-# 
-
-
-components:
-  schemas: 
-    Battery: 
-      $ref: "https://smart-data-models.github.io/dataModel.Battery/Battery/model.yaml#/Battery"
+# OpenAPI 3.2.1 description generated from model.yaml. Do not edit by hand.
+openapi: 3.2.1
+$self: https://smart-data-models.github.io/dataModel.Battery/Battery/swagger.yaml
 info:
-  description:  |
-    Represent a physical battery with its hardware specifications
   title: Battery
-  version: "0.0.2"
-openapi: "3.0.0"
-
-paths: 
-  /ngsi-ld/v1/entities: 
-    get: 
-      description: "Retrieve a set of entities which matches a specific query from an NGSI-LD system"
-      parameters: 
-        - 
-          in: query
-          name: type
-          required: true
-          schema: 
-            enum: 
-              - Battery
-            type: string
-      responses: 
-        ? "200"
-        : 
-          content: 
-            application/ld+json: 
-              examples: 
-                keyvalues: 
-                  summary: "Key-Values Pairs"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.Battery/Battery/examples/example.json"
-                normalized: 
-                  summary: "Normalized NGSI-LD"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.Battery/Battery/examples/example-normalized.jsonld"
+  description: Represent a physical battery with its hardware specifications
+  version: 0.0.2
+externalDocs:
+  description: Battery data model
+  url: https://github.com/smart-data-models/dataModel.Battery/tree/master/Battery
+tags:
+- name: ngsi-ld
+  summary: NGSI-LD
+  description: NGSI-LD Linked-data Format
+paths:
+  /ngsi-ld/v1/entities:
+    get:
+      operationId: getBatteryEntities
+      description: Retrieve a set of entities which matches a specific query from an NGSI-LD system
+      tags:
+      - ngsi-ld
+      parameters:
+      - in: query
+        name: type
+        required: true
+        schema:
+          type: string
+          enum:
+          - Battery
+      responses:
+        '200':
           description: OK
-      tags: 
-        - ngsi-ld
-tags: 
-  - 
-    description: "NGSI-LD Linked-data Format"
-    name: ngsi-ld
+          content:
+            application/ld+json:
+              schema:
+                type: array
+                items:
+                  anyOf:
+                  - $ref: '#/components/schemas/Battery'
+                  - description: 'Normalized NGSI-LD entity: every attribute is an object with its NGSI-LD type'
+                    type: object
+                    required:
+                    - id
+                    - type
+              examples:
+                keyvalues:
+                  summary: Key-Values Pairs
+                  description: 'Source: https://smart-data-models.github.io/dataModel.Battery/Battery/examples/example.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:Battery:santander:d95372df39
+                    type: Battery
+                    acPowerInput: 1.5
+                    acPowerOutput: 0.5
+                    autonomyTime: PT1H
+                    cycleLife: 20000
+                    dataProvider: bike-in.com
+                    location:
+                      type: Point
+                      coordinates:
+                      - -4.754444444
+                      - 41.640833333
+                    rechargeTime: PT6H
+                    refDevice: urn:ngsi-ld:Device:santander:d95372df39
+                    source: bike-in.com
+                    status:
+                    - working
+                    '@context':
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.Battery/master/context.jsonld
+                normalized:
+                  summary: Normalized NGSI-LD
+                  description: 'Source: https://smart-data-models.github.io/dataModel.Battery/Battery/examples/example-normalized.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:Battery:santander:d95372df39
+                    type: Battery
+                    acPowerInput:
+                      type: Property
+                      value: 1.5
+                    acPowerOutput:
+                      type: Property
+                      value: 0.5
+                    autonomyTime:
+                      type: Property
+                      value: PT1H
+                    cycleLife:
+                      type: Property
+                      value: 20000
+                    dataProvider:
+                      type: Property
+                      value: bike-in.com
+                    location:
+                      type: GeoProperty
+                      value:
+                        type: Point
+                        coordinates:
+                        - -4.754444444
+                        - 41.640833333
+                    rechargeTime:
+                      type: Property
+                      value: PT6H
+                    refDevice:
+                      type: Property
+                      value: urn:ngsi-ld:Device:santander:d95372df39
+                    source:
+                      type: Property
+                      value: bike-in.com
+                    status:
+                      type: Property
+                      value:
+                      - working
+                    '@context':
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.Battery/master/context.jsonld
+components:
+  schemas:
+    Battery:
+      $ref: https://smart-data-models.github.io/dataModel.Battery/Battery/model.yaml#/Battery

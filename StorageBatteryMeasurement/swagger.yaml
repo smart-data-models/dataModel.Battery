@@ -1,52 +1,157 @@
 ---
 # Copyleft (c) 2022 Contributors to Smart Data Models initiative
-# 
-
-
-components:
-  schemas: 
-    StorageBatteryMeasurement: 
-      $ref: "https://smart-data-models.github.io/dataModel.Battery/StorageBatteryMeasurement/model.yaml#/StorageBatteryMeasurement"
+# OpenAPI 3.2.1 description generated from model.yaml. Do not edit by hand.
+openapi: 3.2.1
+$self: https://smart-data-models.github.io/dataModel.Battery/StorageBatteryMeasurement/swagger.yaml
 info:
-  description:  |
-    Storage Battery Observed Data Model is intended to measure the remaining energy capacity in a battery, which can be redistributed in the form of electrical energy. These functions apply from a source which depends on the type of battery (reference to the attribute 'batteryType' of the Data Model `StorageBatteryDevice`).
   title: StorageBatteryMeasurement
-  version: "0.0.4"
-openapi: "3.0.0"
-
-paths: 
-  /ngsi-ld/v1/entities: 
-    get: 
-      description: "Retrieve a set of entities which matches a specific query from an NGSI-LD system"
-      parameters: 
-        - 
-          in: query
-          name: type
-          required: true
-          schema: 
-            enum: 
-              - StorageBatteryMeasurement
-            type: string
-      responses: 
-        ? "200"
-        : 
-          content: 
-            application/ld+json: 
-              examples: 
-                keyvalues: 
-                  summary: "Key-Values Pairs"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.Battery/StorageBatteryMeasurement/examples/example.json"
-                normalized: 
-                  summary: "Normalized NGSI-LD"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.Battery/StorageBatteryMeasurement/examples/example-normalized.jsonld"
+  description: Storage Battery Observed Data Model is intended to measure the remaining energy capacity in a battery, which can be redistributed in the form of electrical energy. These functions apply from a source which depends on the type of battery (reference to the attribute 'batteryType' of the Data Model `StorageBatteryDevice`).
+  version: 0.0.4
+externalDocs:
+  description: StorageBatteryMeasurement data model
+  url: https://github.com/smart-data-models/dataModel.Battery/tree/master/StorageBatteryMeasurement
+tags:
+- name: ngsi-ld
+  summary: NGSI-LD
+  description: NGSI-LD Linked-data Format
+paths:
+  /ngsi-ld/v1/entities:
+    get:
+      operationId: getStorageBatteryMeasurementEntities
+      description: Retrieve a set of entities which matches a specific query from an NGSI-LD system
+      tags:
+      - ngsi-ld
+      parameters:
+      - in: query
+        name: type
+        required: true
+        schema:
+          type: string
+          enum:
+          - StorageBatteryMeasurement
+      responses:
+        '200':
           description: OK
-      tags: 
-        - ngsi-ld
-tags: 
-  - 
-    description: "NGSI-LD Linked-data Format"
-    name: ngsi-ld
+          content:
+            application/ld+json:
+              schema:
+                type: array
+                items:
+                  anyOf:
+                  - $ref: '#/components/schemas/StorageBatteryMeasurement'
+                  - description: 'Normalized NGSI-LD entity: every attribute is an object with its NGSI-LD type'
+                    type: object
+                    required:
+                    - id
+                    - type
+              examples:
+                keyvalues:
+                  summary: Key-Values Pairs
+                  description: 'Source: https://smart-data-models.github.io/dataModel.Battery/StorageBatteryMeasurement/examples/example.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:StorageBatteryMeasurement:StorageBatteryMeasurement:MNCA-SBM-T1-G0-027
+                    type: StorageBatteryMeasurement
+                    address:
+                      addressCountry: FR
+                      addressLocality: Nice
+                      streetAddress: Airport - Terminal 1 - Ground 0 - Local  27
+                    alternateName: AirPort – global Observation
+                    areaServed: Nice Aeroport
+                    batteryAssessmentMethods: dischargeTest
+                    batteryLevel: -1
+                    batteryStatus: standby
+                    dateEnergyMeteringStarted: '2020-03-16T10:30:00Z'
+                    dateObserved: '2020-03-17T08:45:00Z'
+                    deepOfDischarge: 0.286
+                    description: Measurement of the level of Solar Storage Battery
+                    inverterStatus:
+                    - 00-OnSector
+                    - 06-OverVoltage
+                    location:
+                      type: Point
+                      coordinates:
+                      - 43.66481
+                      - 7.196545
+                    name: SBM-T1-G0-027
+                    openCircuitVoltage: 47.3
+                    refStorageBatteryDevice: urn:ngsi-ld:StorageBatteryDevice:SBD-T1-G0-027
+                    stateOfCharge: 0.7
+                    stateOfHealth: 0.8235
+                    '@context':
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.Battery/master/context.jsonld
+                normalized:
+                  summary: Normalized NGSI-LD
+                  description: 'Source: https://smart-data-models.github.io/dataModel.Battery/StorageBatteryMeasurement/examples/example-normalized.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:StorageBatteryMeasurement:StorageBatteryMeasurement:MNCA-SBM-T1-G0-027
+                    type: StorageBatteryMeasurement
+                    address:
+                      type: Property
+                      value:
+                        addressCountry: FR
+                        addressLocality: Nice
+                        streetAddress: Airport - Terminal 1 - Ground 0 - Local  27
+                    alternateName:
+                      type: Property
+                      value: AirPort – global Observation
+                    areaServed:
+                      type: Property
+                      value: Nice Aeroport
+                    batteryAssessmentMethods:
+                      type: Property
+                      value: dischargeTest
+                    batteryLevel:
+                      type: Property
+                      value: -1
+                    batteryStatus:
+                      type: Property
+                      value: standby
+                    dateEnergyMeteringStarted:
+                      type: Property
+                      value:
+                        '@type': DateTime
+                        '@value': '2020-03-16T10:30:00Z'
+                    dateObserved:
+                      type: Property
+                      value:
+                        '@type': DateTime
+                        '@value': '2020-03-17T08:45:00Z'
+                    deepOfDischarge:
+                      type: Property
+                      value: 0.286
+                    description:
+                      type: Property
+                      value: Measurement of the level of Solar Storage Battery
+                    inverterStatus:
+                      type: Property
+                      value:
+                      - 00-OnSector
+                      - 06-OverVoltage
+                    location:
+                      type: GeoProperty
+                      value:
+                        type: Point
+                        coordinates:
+                        - 43.66481
+                        - 7.196545
+                    name:
+                      type: Property
+                      value: SBM-T1-G0-027
+                    openCircuitVoltage:
+                      type: Property
+                      value: 47.3
+                    refStorageBatteryDevice:
+                      type: RelationShip
+                      object: urn:ngsi-ld:StorageBatteryDevice:SBD-T1-G0-027
+                    stateOfCharge:
+                      type: Property
+                      value: 0.7
+                    stateOfHealth:
+                      type: Property
+                      value: 0.8235
+                    '@context':
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.Battery/master/context.jsonld
+components:
+  schemas:
+    StorageBatteryMeasurement:
+      $ref: https://smart-data-models.github.io/dataModel.Battery/StorageBatteryMeasurement/model.yaml#/StorageBatteryMeasurement
