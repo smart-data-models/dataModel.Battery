@@ -1,52 +1,94 @@
 ---
 # Copyleft (c) 2022 Contributors to Smart Data Models initiative
-# 
-
-
-components:
-  schemas: 
-    BatteryStatus: 
-      $ref: "https://smart-data-models.github.io/dataModel.Battery/BatteryStatus/model.yaml#/BatteryStatus"
+# OpenAPI 3.2.1 description generated from model.yaml. Do not edit by hand.
+openapi: 3.2.1
+$self: https://smart-data-models.github.io/dataModel.Battery/BatteryStatus/swagger.yaml
 info:
-  description:  |
-    Represent a status for a physical battery.
   title: BatteryStatus
-  version: "0.0.4"
-openapi: "3.0.0"
-
-paths: 
-  /ngsi-ld/v1/entities: 
-    get: 
-      description: "Retrieve a set of entities which matches a specific query from an NGSI-LD system"
-      parameters: 
-        - 
-          in: query
-          name: type
-          required: true
-          schema: 
-            enum: 
-              - BatteryStatus
-            type: string
-      responses: 
-        ? "200"
-        : 
-          content: 
-            application/ld+json: 
-              examples: 
-                keyvalues: 
-                  summary: "Key-Values Pairs"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.Battery/BatteryStatus/examples/example.json"
-                normalized: 
-                  summary: "Normalized NGSI-LD"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.Battery/BatteryStatus/examples/example-normalized.jsonld"
+  description: Represent a status for a physical battery.
+  version: 0.0.4
+externalDocs:
+  description: BatteryStatus data model
+  url: https://github.com/smart-data-models/dataModel.Battery/tree/master/BatteryStatus
+tags:
+- name: ngsi-ld
+  summary: NGSI-LD
+  description: NGSI-LD Linked-data Format
+paths:
+  /ngsi-ld/v1/entities:
+    get:
+      operationId: getBatteryStatusEntities
+      description: Retrieve a set of entities which matches a specific query from an NGSI-LD system
+      tags:
+      - ngsi-ld
+      parameters:
+      - in: query
+        name: type
+        required: true
+        schema:
+          type: string
+          enum:
+          - BatteryStatus
+      responses:
+        '200':
           description: OK
-      tags: 
-        - ngsi-ld
-tags: 
-  - 
-    description: "NGSI-LD Linked-data Format"
-    name: ngsi-ld
+          content:
+            application/ld+json:
+              schema:
+                type: array
+                items:
+                  anyOf:
+                  - $ref: '#/components/schemas/BatteryStatus'
+                  - description: 'Normalized NGSI-LD entity: every attribute is an object with its NGSI-LD type'
+                    type: object
+                    required:
+                    - id
+                    - type
+              examples:
+                keyvalues:
+                  summary: Key-Values Pairs
+                  description: 'Source: https://smart-data-models.github.io/dataModel.Battery/BatteryStatus/examples/example.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:BatteryStatus:santander:energy:d95372df39
+                    type: BatteryStatus
+                    acPowerInput: 0
+                    acPowerOutput: 0.01
+                    dataProvider: bike-in.com
+                    dateObserved: '2019-09-23T15:59:09.224Z'
+                    refBattery: urn:ngsi-ld:Battery:santander:d95372df39
+                    source: bike-in.com
+                    statusPercent: 0.98
+                    '@context':
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.Battery/master/context.jsonld
+                normalized:
+                  summary: Normalized NGSI-LD
+                  description: 'Source: https://smart-data-models.github.io/dataModel.Battery/BatteryStatus/examples/example-normalized.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:BatteryStatus:santander:energy:bs-ac-d95372df39
+                    type: BatteryStatus
+                    acPowerInput:
+                      type: Property
+                      value: 0.01
+                    acPowerOutput:
+                      type: Property
+                      value: 0.0
+                    dataProvider:
+                      type: Property
+                      value: bike-in.com
+                    dateObserved:
+                      type: Property
+                      value:
+                        '@type': DateTime
+                        '@value': '2019-09-23T15:59:09.224Z'
+                    refBattery:
+                      type: Relationship
+                      object: urn:ngsi-ld:Battery:santander:energy:ac-d95372df39
+                    statusPercent:
+                      type: Property
+                      value: 0.9
+                    '@context':
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.Battery/master/context.jsonld
+components:
+  schemas:
+    BatteryStatus:
+      $ref: https://smart-data-models.github.io/dataModel.Battery/BatteryStatus/model.yaml#/BatteryStatus
